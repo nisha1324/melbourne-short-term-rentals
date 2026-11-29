@@ -76,20 +76,24 @@ def _gz_csv(path: Path, header: list[str], rows: list[list]) -> None:
 
 
 def write_fixture(raw: Path, listings=LISTINGS, calendar=CALENDAR, reviews=REVIEWS, host_counts=HOST_COUNTS,
-                  sizes: dict | None = None, superhosts: frozenset = frozenset()) -> None:
+                  sizes: dict | None = None, superhosts: frozenset = frozenset(),
+                  property_types: dict | None = None, estimates: dict | None = None) -> None:
     """Write a snapshot in Inside Airbnb's format. `sizes` maps listing id -> (guests, bedrooms);
     listings not in it take 2 guests and 1 bedroom (as every listing in the Part 1 snapshot does).
-    Hosts in `superhosts` are marked as Superhosts (none are in the Part 1 and 2 snapshots)."""
+    Hosts in `superhosts` are marked as Superhosts (none are in the Part 1 and 2 snapshots).
+    `property_types` maps listing id -> property type (default 'Entire rental unit'); `estimates` maps
+    listing id -> Inside Airbnb's (estimated_occupancy_l365d, estimated_revenue_l365d) (default 0 and empty)."""
     raw.mkdir(parents=True, exist_ok=True)
-    sizes = sizes or {}
+    sizes, property_types, estimates = sizes or {}, property_types or {}, estimates or {}
     rows = []
     for (i, host, src, lga, room, price, qin, qout, qtot, qpn, mn, av, nrev, ltm, first, last) in listings:
         guests, bedrooms = sizes.get(i, (2, 1))
+        occupancy, revenue = estimates.get(i, (0, ""))
         rows.append([i, f"https://example.invalid/{i}", host, f"Host Name {host}", src, SCRAPED, "a description",
-                     lga, -37.8, 144.9, "Entire rental unit", room, guests, bedrooms, 1, "1 bath", price, qin, qout,
+                     lga, -37.8, 144.9, property_types.get(i, "Entire rental unit"), room, guests, bedrooms, 1, "1 bath", price, qin, qout,
                      qtot, qpn,
                      mn, 365, "t", min(av, 30), min(av, 90), av, nrev, ltm, first, last, 4.8 if nrev else "",
-                     0, "", host_counts[host], "", "t" if host in superhosts else "f", "", ""])
+                     occupancy, revenue, host_counts[host], "", "t" if host in superhosts else "f", "", ""])
     _gz_csv(raw / "listings.csv.gz", HEADER, rows)
 
     cal = []
