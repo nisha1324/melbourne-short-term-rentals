@@ -31,8 +31,8 @@ used, not the listing count or the host. Five findings; every figure below comes
   with 10 or more active listings run 30.8% of listings: 46.5% of the City of Melbourne's but 11.3% of Yarra
   Ranges'. *(Part 3)*
 - **About 4,000 entire homes look full-time, and most are not run by operators.** 4,091 active entire homes
-  (26.2% of all active listings) take short stays, were booked an estimated 90 nights or more and had reviews in 9
-  or more of the 12 months. The City of Melbourne has 1,945; Yarra Ranges has 16.3 per 100 new leases a year, more
+  (26.2% of all active listings) take short stays, were booked an estimated 90 nights or more, had reviews in 9
+  or more of the 12 months and still take bookings. The City of Melbourne has 1,945; Yarra Ranges has 16.3 per 100 new leases a year, more
   than twice the City of Melbourne's 7.0. Hosts with a single listing run 37.0% of them, and a rule aimed only at
   operators would miss 66.2%. *(Part 4)*
 - **A full-time short-stay home usually grosses more than a lease; a typical short-stay home does not.** 82.8% of the
