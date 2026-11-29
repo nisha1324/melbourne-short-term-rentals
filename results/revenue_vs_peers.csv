@@ -1,0 +1,6 @@
+band,price_vs_peers,homes,est_nights_median,est_revenue_median,revenue_vs_peers_pct,full_time_pct
+1,A third or more below,906,90,17200,-23.6,37.0
+2,10-33% below,3180,90,21200,-1.4,40.6
+3,Within 10%,3473,78,22400,2.8,36.3
+4,11-49% above,2876,60,23000,2.4,29.2
+5,50% or more above,1178,42,24700,10.0,22.2

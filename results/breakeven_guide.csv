@@ -1,0 +1,120 @@
+lga,rent_type,homes,price_median,weekly_rent,annual_rent,breakeven_nights_median,est_nights_median,past_breakeven_pct
+Banyule,1br_flat,13,247,470.0,24440,99,60,15.4
+Banyule,2br_flat,22,323,540.0,28080,87,56,36.4
+Banyule,2br_house,14,231,528.0,27456,119,72,14.3
+Banyule,3br_house,14,323,600.0,31200,97,17,14.3
+Bayside,1br_flat,35,239,495.0,25740,108,48,14.3
+Bayside,2br_flat,29,332,650.0,33800,102,60,24.1
+Bayside,2br_house,21,300,695.0,36140,120,42,9.5
+Bayside,3br_house,38,516,900.0,46800,91,24,5.3
+Bayside,4br_house,28,813,1400.0,72800,90,35,17.9
+Boroondara,1br_flat,46,232,470.0,24440,105,52,26.1
+Boroondara,2br_flat,57,288,600.0,31200,109,72,28.1
+Boroondara,2br_house,20,300,688.0,35776,119,63,25.0
+Boroondara,3br_house,23,428,850.0,44200,103,42,26.1
+Boroondara,4br_house,26,719,1200.0,62400,87,57,30.8
+Brimbank,1br_flat,11,193,330.0,17160,89,72,54.5
+Brimbank,2br_house,22,220,450.0,23400,106,42,27.3
+Brimbank,3br_house,30,293,500.0,26000,89,36,33.3
+Brimbank,4br_house,41,377,600.0,31200,83,30,17.1
+Cardinia,3br_house,20,315,540.0,28080,89,63,20.0
+Cardinia,4br_house,32,506,600.0,31200,62,24,21.9
+Casey,3br_house,43,340,550.0,28600,84,42,18.6
+Casey,4br_house,82,423,620.0,32240,76,42,24.4
+Darebin,1br_flat,44,189,420.0,21840,116,75,34.1
+Darebin,2br_flat,22,266,530.0,27560,104,87,40.9
+Darebin,2br_house,46,287,580.0,30160,105,42,19.6
+Darebin,3br_house,24,475,680.0,35360,74,51,41.7
+Darebin,4br_house,12,570,970.0,50440,89,32,25.0
+Frankston,1br_flat,10,233,385.0,20020,86,66,30.0
+Frankston,2br_house,20,260,500.0,26000,100,48,40.0
+Frankston,3br_house,34,379,575.0,29900,79,48,29.4
+Frankston,4br_house,23,575,680.0,35360,62,24,21.7
+Glen Eira,1br_flat,39,237,430.0,22360,95,40,17.9
+Glen Eira,2br_flat,54,301,600.0,31200,104,66,25.9
+Glen Eira,2br_house,26,253,650.0,33800,133,54,15.4
+Glen Eira,3br_house,25,415,800.0,41600,100,36,16.0
+Glen Eira,4br_house,18,591,1100.0,57200,97,60,33.3
+Greater Dandenong,3br_house,16,358,570.0,29640,83,42,31.3
+Hobsons Bay,1br_flat,29,201,410.0,21320,106,54,17.2
+Hobsons Bay,2br_flat,21,271,500.0,26000,96,84,38.1
+Hobsons Bay,2br_house,27,251,540.0,28080,112,84,48.1
+Hobsons Bay,3br_house,22,366,630.0,32760,90,58,45.5
+Hobsons Bay,4br_house,21,490,850.0,44200,90,42,9.5
+Hume,2br_house,24,254,460.0,23920,94,78,29.2
+Hume,3br_house,37,293,500.0,26000,89,78,43.2
+Hume,4br_house,64,398,570.0,29640,75,60,45.3
+Kingston,1br_flat,17,195,410.0,21320,109,108,35.3
+Kingston,2br_flat,26,266,550.0,28600,108,84,23.1
+Kingston,2br_house,32,304,585.0,30420,100,52,21.9
+Kingston,3br_house,35,411,690.0,35880,87,48,28.6
+Kingston,4br_house,27,701,875.0,45500,65,56,40.7
+Knox,2br_house,12,227,545.0,28340,126,84,25.0
+Knox,3br_house,13,352,600.0,31200,89,42,38.5
+Knox,4br_house,20,420,700.0,36400,87,45,20.0
+Manningham,2br_flat,16,274,600.0,31200,114,81,25.0
+Manningham,3br_house,15,418,680.0,35360,85,78,26.7
+Manningham,4br_house,33,529,850.0,44200,83,60,36.4
+Maribyrnong,1br_flat,38,197,440.0,22880,116,72,34.2
+Maribyrnong,2br_flat,45,272,533.0,27716,102,96,35.6
+Maribyrnong,2br_house,43,280,580.0,30160,108,66,20.9
+Maribyrnong,3br_house,49,362,650.0,33800,93,66,32.7
+Maribyrnong,4br_house,40,528,780.0,40560,77,60,32.5
+Maroondah,3br_house,16,333,630.0,32760,99,66,37.5
+Maroondah,4br_house,12,376,737.0,38324,102,54,16.7
+Melbourne,1br_flat,1670,232,570.0,29640,128,84,34.9
+Melbourne,2br_flat,2454,310,730.0,37960,123,90,38.6
+Melbourne,3br_flat,563,504,1000.0,52000,103,96,47.8
+Melbourne,2br_house,50,294,678.0,35256,120,69,34.0
+Melbourne,3br_house,30,467,900.0,46800,100,75,30.0
+Melton,3br_house,26,308,450.0,23400,76,36,15.4
+Melton,4br_house,52,355,510.0,26520,75,33,21.2
+Monash,1br_flat,24,197,495.0,25740,131,60,16.7
+Monash,2br_flat,58,310,600.0,31200,101,54,32.8
+Monash,2br_house,17,260,589.0,30628,118,36,17.6
+Monash,3br_house,41,376,650.0,33800,90,32,17.1
+Monash,4br_house,60,409,800.0,41600,102,39,26.7
+Moonee Valley,1br_flat,36,214,450.0,23400,109,84,41.7
+Moonee Valley,2br_flat,54,318,525.0,27300,86,45,33.3
+Moonee Valley,2br_house,25,265,610.0,31720,120,54,16.0
+Moonee Valley,3br_house,24,395,700.0,36400,92,54,33.3
+Moreland,1br_flat,87,219,450.0,23400,107,78,33.3
+Moreland,2br_flat,56,318,540.0,28080,88,78,44.6
+Moreland,2br_house,59,294,600.0,31200,106,84,45.8
+Moreland,3br_house,39,374,695.0,36140,97,90,35.9
+Moreland,4br_house,17,607,850.0,44200,73,42,41.2
+Nillumbik,3br_house,12,359,580.0,30160,84,126,58.3
+Nillumbik,4br_house,10,756,600.0,31200,41,49,30.0
+Port Phillip,1br_flat,509,223,485.0,25220,113,66,28.1
+Port Phillip,2br_flat,359,313,650.0,33800,108,60,27.6
+Port Phillip,3br_flat,69,454,900.0,46800,103,54,30.4
+Port Phillip,2br_house,80,376,750.0,39000,104,57,25.0
+Port Phillip,3br_house,96,561,1040.0,54080,96,41,31.3
+Port Phillip,4br_house,24,719,1325.0,68900,96,51,20.8
+Stonnington,1br_flat,261,225,500.0,26000,116,72,29.1
+Stonnington,2br_flat,138,314,675.0,35100,112,69,25.4
+Stonnington,3br_flat,25,526,980.0,50960,97,30,16.0
+Stonnington,2br_house,41,363,763.0,39676,109,88,39.0
+Stonnington,3br_house,49,556,1010.0,52520,94,56,30.6
+Stonnington,4br_house,22,998,1465.0,76180,76,32,27.3
+Whitehorse,1br_flat,44,213,450.0,23400,110,42,18.2
+Whitehorse,2br_flat,89,270,600.0,31200,116,36,14.6
+Whitehorse,3br_flat,21,350,700.0,36400,104,54,14.3
+Whitehorse,2br_house,20,267,580.0,30160,113,30,5.0
+Whitehorse,3br_house,31,349,650.0,33800,97,48,29.0
+Whitehorse,4br_house,29,388,815.0,42380,109,42,20.7
+Whittlesea,2br_house,16,222,480.0,24960,112,108,50.0
+Whittlesea,3br_house,20,306,520.0,27040,88,27,10.0
+Whittlesea,4br_house,34,426,560.0,29120,68,24,26.5
+Wyndham,2br_house,16,240,420.0,21840,91,57,25.0
+Wyndham,3br_house,46,304,460.0,23920,79,42,21.7
+Wyndham,4br_house,133,454,530.0,27560,61,30,18.8
+Yarra,1br_flat,325,245,525.0,27300,111,90,40.9
+Yarra,2br_flat,193,343,700.0,36400,106,78,42.0
+Yarra,3br_flat,33,525,1050.0,54600,104,102,39.4
+Yarra,2br_house,108,361,750.0,39000,108,90,45.4
+Yarra,3br_house,77,611,995.0,51740,85,72,40.3
+Yarra Ranges,2br_flat,17,366,530.0,27560,75,102,52.9
+Yarra Ranges,2br_house,192,350,550.0,28600,82,90,53.1
+Yarra Ranges,3br_house,137,426,605.0,31460,74,96,56.9
+Yarra Ranges,4br_house,129,701,720.0,37440,53,84,64.3

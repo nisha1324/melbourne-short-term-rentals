@@ -1,0 +1,33 @@
+varied,review_rate,min_booked,min_months,full_time,full_time_flats_houses,clear_rent,with_rent,is_default,clear_rent_pct
+review_rate,0.3,90,9,4324,3979,3743,3847,False,97.3
+review_rate,0.4,90,9,4273,3930,3462,3800,False,91.1
+review_rate,0.5,90,9,4091,3756,3005,3629,True,82.8
+review_rate,0.6,90,9,3722,3411,2565,3300,False,77.7
+review_rate,0.7,90,9,3324,3044,2106,2944,False,71.5
+min_booked,0.5,60,9,4321,3977,3047,3845,False,79.2
+min_booked,0.5,90,9,4091,3756,3005,3629,True,82.8
+min_booked,0.5,120,9,3447,3163,2785,3059,False,91.0
+min_booked,0.5,180,9,2099,1913,1829,1858,False,98.4
+min_months,0.5,90,6,4994,4586,3415,4426,False,77.2
+min_months,0.5,90,9,4091,3756,3005,3629,True,82.8
+min_months,0.5,90,12,1554,1412,1331,1371,False,97.1
+review_rate x min_booked,0.3,60,9,4324,3979,3743,3847,False,97.3
+review_rate x min_booked,0.3,90,9,4324,3979,3743,3847,False,97.3
+review_rate x min_booked,0.3,120,9,4273,3930,3713,3800,False,97.7
+review_rate x min_booked,0.3,180,9,3722,3411,3280,3300,False,99.4
+review_rate x min_booked,0.4,60,9,4324,3979,3485,3847,False,90.6
+review_rate x min_booked,0.4,90,9,4273,3930,3462,3800,False,91.1
+review_rate x min_booked,0.4,120,9,3970,3646,3336,3524,False,94.7
+review_rate x min_booked,0.4,180,9,2894,2647,2538,2562,False,99.1
+review_rate x min_booked,0.5,60,9,4321,3977,3047,3845,False,79.2
+review_rate x min_booked,0.5,90,9,4091,3756,3005,3629,True,82.8
+review_rate x min_booked,0.5,120,9,3447,3163,2785,3059,False,91.0
+review_rate x min_booked,0.5,180,9,2099,1913,1829,1858,False,98.4
+review_rate x min_booked,0.6,60,9,4273,3930,2633,3800,False,69.3
+review_rate x min_booked,0.6,90,9,3722,3411,2565,3300,False,77.7
+review_rate x min_booked,0.6,120,9,2894,2647,2267,2562,False,88.5
+review_rate x min_booked,0.6,180,9,1487,1337,1281,1302,False,98.4
+review_rate x min_booked,0.7,60,9,4159,3820,2205,3693,False,59.7
+review_rate x min_booked,0.7,90,9,3324,3044,2106,2944,False,71.5
+review_rate x min_booked,0.7,120,9,2342,2137,1779,2070,False,85.9
+review_rate x min_booked,0.7,180,9,1022,911,877,888,False,98.8

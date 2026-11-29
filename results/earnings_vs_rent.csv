@@ -1,0 +1,8 @@
+rent_type,home,homes,price_median,est_nights_median,est_revenue_median,annual_rent_median,breakeven_nights_median,ratio_median,clear_rent_pct,clear_1_5_pct,clear_2_pct
+1br_flat,1-bedroom flat,1173,220,174,38800,29600,125,1.38,76.5,41.9,18.5
+2br_flat,2-bedroom flat,1356,300,192,55600,38000,122,1.53,83.5,52.1,23.1
+3br_flat,3-bedroom flat,312,454,192,88100,52000,109,1.72,88.5,62.5,35.3
+2br_house,2-bedroom house,305,298,174,51600,30200,106,1.63,86.9,54.4,32.5
+3br_house,3-bedroom house,277,376,162,60100,33800,94,1.7,89.9,60.6,31.8
+4br_house,4-bedroom house,206,497,159,76700,37400,75,2.06,90.3,70.4,52.9
+all,All flats and houses,3629,288,180,51800,33800,117,1.53,82.8,51.6,25.8

@@ -1,0 +1,9 @@
+check_no,check_name,found,expected
+1,Active entire homes,12842,
+2,Estimated nights differ from Inside Airbnb's estimated_occupancy_l365d,0,0
+3,Estimated earnings differ from Inside Airbnb's estimated_revenue_l365d by $1 or more,0,0
+4,Homes with no quoted price (no earnings estimate),1001,
+5,Homes with no minimum stay given (not counted as short-stay),10,
+6,Flats and houses with no bedroom count (no rent type),0,
+7,Flats and houses whose council rent rests on fewer than 30 new leases,207,
+8,Councils with no long-term rents,0,0
