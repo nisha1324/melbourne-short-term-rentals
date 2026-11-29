@@ -56,6 +56,35 @@ FILES = {
 }
 
 
+# Part 4 sets short-stay earnings against long-term rents. Those come from Homes
+# Victoria's Rental Report (bonds lodged for new leases; CC BY 4.0), quarterly
+# median rents by council. dffh.vic.gov.au drops scripted connections from some
+# networks, so the same official file is also tried through its Internet Archive
+# capture; either way the bytes must match the pinned hash. The September 2025
+# quarter is the latest LGA table with a capture that can be fetched without a
+# browser (checked 2026-11-29; the June 2026 release has only a suburb table).
+# Official aggregate statistics may be republished under CC BY 4.0, so the small
+# extract in data/reference/ is committed; the workbook itself stays in data/raw/.
+REFERENCE_DIR = ROOT / "data" / "reference"
+RENTS_QUARTER = "2025-09-30"
+RENTS_CSV = REFERENCE_DIR / "long_term_rents_sep2025.csv"
+_DFFH = "https://www.dffh.vic.gov.au"
+RENTS_FILE = {
+    "name": "quarterly_median_rents_by_lga_sep2025.xlsx",
+    "urls": [
+        f"{_DFFH}/quarterly-median-rents-local-government-area-september-quarter-2025-excel",
+        f"https://web.archive.org/web/20260918150906id_/{_DFFH}/sites/default/files/documents/202602/"
+        "quarterly-median-rents-local-government-area-september-quarter-2025-excel.xlsx",
+    ],
+    "bytes": 674_773,
+    "sha256": "b8e96347494f09fea2a2ace55997fd34c9398f8509cb3450d65444aebfaaa837",
+    "what": "Homes Victoria Rental Report: quarterly median weekly rent and new leases by LGA and dwelling type",
+    "licence": "CC BY 4.0 (Homes Victoria, Department of Families, Fairness and Housing)",
+    "citation": ("Homes Victoria. (2026). Rental Report, September quarter 2025: quarterly median rents by "
+                 "local government area [Data set]. Department of Families, Fairness and Housing, Victoria."),
+}
+
+
 def raw_path(name: str) -> Path:
     return RAW_DIR / name
 

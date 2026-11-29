@@ -1,0 +1,218 @@
+lga,rental_report_name,dwelling,quarter,median_weekly_rent,new_leases_quarter,new_leases_12m
+Banyule,Banyule,1br_flat,2025-09-30,470,111,449
+Banyule,Banyule,2br_flat,2025-09-30,540,282,1172
+Banyule,Banyule,2br_house,2025-09-30,528,50,191
+Banyule,Banyule,3br_flat,2025-09-30,630,82,378
+Banyule,Banyule,3br_house,2025-09-30,600,213,872
+Banyule,Banyule,4br_house,2025-09-30,750,92,377
+Banyule,Banyule,all,2025-09-30,560,830,3439
+Bayside,Bayside,1br_flat,2025-09-30,495,62,305
+Bayside,Bayside,2br_flat,2025-09-30,650,210,918
+Bayside,Bayside,2br_house,2025-09-30,695,31,114
+Bayside,Bayside,3br_flat,2025-09-30,893,54,262
+Bayside,Bayside,3br_house,2025-09-30,900,99,403
+Bayside,Bayside,4br_house,2025-09-30,1400,88,415
+Bayside,Bayside,all,2025-09-30,743,544,2417
+Boroondara,Boroondara,1br_flat,2025-09-30,470,240,1052
+Boroondara,Boroondara,2br_flat,2025-09-30,600,542,2377
+Boroondara,Boroondara,2br_house,2025-09-30,688,50,223
+Boroondara,Boroondara,3br_flat,2025-09-30,850,133,578
+Boroondara,Boroondara,3br_house,2025-09-30,850,128,580
+Boroondara,Boroondara,4br_house,2025-09-30,1200,123,592
+Boroondara,Boroondara,all,2025-09-30,630,1216,5402
+Brimbank,Brimbank,1br_flat,2025-09-30,330,57,193
+Brimbank,Brimbank,2br_flat,2025-09-30,400,224,686
+Brimbank,Brimbank,2br_house,2025-09-30,450,46,209
+Brimbank,Brimbank,3br_flat,2025-09-30,510,116,450
+Brimbank,Brimbank,3br_house,2025-09-30,500,419,1630
+Brimbank,Brimbank,4br_house,2025-09-30,600,164,599
+Brimbank,Brimbank,all,2025-09-30,490,1026,3767
+Cardinia,Cardinia,1br_flat,2025-09-30,,,0
+Cardinia,Cardinia,2br_flat,2025-09-30,450,24,107
+Cardinia,Cardinia,2br_house,2025-09-30,490,23,114
+Cardinia,Cardinia,3br_flat,2025-09-30,500,25,110
+Cardinia,Cardinia,3br_house,2025-09-30,540,283,995
+Cardinia,Cardinia,4br_house,2025-09-30,600,330,1184
+Cardinia,Cardinia,all,2025-09-30,560,686,2517
+Casey,Casey,1br_flat,2025-09-30,340,15,79
+Casey,Casey,2br_flat,2025-09-30,480,88,341
+Casey,Casey,2br_house,2025-09-30,500,56,258
+Casey,Casey,3br_flat,2025-09-30,550,74,330
+Casey,Casey,3br_house,2025-09-30,550,832,3224
+Casey,Casey,4br_house,2025-09-30,620,981,3913
+Casey,Casey,all,2025-09-30,580,2046,8145
+Darebin,Darebin,1br_flat,2025-09-30,420,277,1032
+Darebin,Darebin,2br_flat,2025-09-30,530,473,1866
+Darebin,Darebin,2br_house,2025-09-30,580,131,513
+Darebin,Darebin,3br_flat,2025-09-30,670,98,444
+Darebin,Darebin,3br_house,2025-09-30,680,212,915
+Darebin,Darebin,4br_house,2025-09-30,970,60,231
+Darebin,Darebin,all,2025-09-30,550,1251,5001
+Frankston,Frankston,1br_flat,2025-09-30,385,47,235
+Frankston,Frankston,2br_flat,2025-09-30,490,145,642
+Frankston,Frankston,2br_house,2025-09-30,500,33,146
+Frankston,Frankston,3br_flat,2025-09-30,570,64,274
+Frankston,Frankston,3br_house,2025-09-30,575,375,1367
+Frankston,Frankston,4br_house,2025-09-30,680,151,582
+Frankston,Frankston,all,2025-09-30,560,815,3246
+Glen Eira,Glen Eira,1br_flat,2025-09-30,430,417,1727
+Glen Eira,Glen Eira,2br_flat,2025-09-30,600,760,2979
+Glen Eira,Glen Eira,2br_house,2025-09-30,650,46,216
+Glen Eira,Glen Eira,3br_flat,2025-09-30,798,182,687
+Glen Eira,Glen Eira,3br_house,2025-09-30,800,164,676
+Glen Eira,Glen Eira,4br_house,2025-09-30,1100,132,518
+Glen Eira,Glen Eira,all,2025-09-30,625,1701,6803
+Greater Dandenong,Greater Dandenong,1br_flat,2025-09-30,360,96,320
+Greater Dandenong,Greater Dandenong,2br_flat,2025-09-30,470,297,1269
+Greater Dandenong,Greater Dandenong,2br_house,2025-09-30,505,20,150
+Greater Dandenong,Greater Dandenong,3br_flat,2025-09-30,580,120,467
+Greater Dandenong,Greater Dandenong,3br_house,2025-09-30,570,249,1044
+Greater Dandenong,Greater Dandenong,4br_house,2025-09-30,700,120,426
+Greater Dandenong,Greater Dandenong,all,2025-09-30,530,902,3676
+Hobsons Bay,Hobsons Bay,1br_flat,2025-09-30,410,45,237
+Hobsons Bay,Hobsons Bay,2br_flat,2025-09-30,500,149,693
+Hobsons Bay,Hobsons Bay,2br_house,2025-09-30,540,51,216
+Hobsons Bay,Hobsons Bay,3br_flat,2025-09-30,650,53,218
+Hobsons Bay,Hobsons Bay,3br_house,2025-09-30,630,207,837
+Hobsons Bay,Hobsons Bay,4br_house,2025-09-30,850,55,255
+Hobsons Bay,Hobsons Bay,all,2025-09-30,580,560,2456
+Hume,Hume,1br_flat,2025-09-30,350,29,172
+Hume,Hume,2br_flat,2025-09-30,450,115,505
+Hume,Hume,2br_house,2025-09-30,460,56,228
+Hume,Hume,3br_flat,2025-09-30,520,90,326
+Hume,Hume,3br_house,2025-09-30,500,625,2271
+Hume,Hume,4br_house,2025-09-30,570,686,2552
+Hume,Hume,all,2025-09-30,525,1601,6054
+Kingston,Kingston,1br_flat,2025-09-30,410,92,384
+Kingston,Kingston,2br_flat,2025-09-30,550,340,1501
+Kingston,Kingston,2br_house,2025-09-30,585,40,154
+Kingston,Kingston,3br_flat,2025-09-30,700,114,472
+Kingston,Kingston,3br_house,2025-09-30,690,196,837
+Kingston,Kingston,4br_house,2025-09-30,875,115,424
+Kingston,Kingston,all,2025-09-30,600,897,3772
+Knox,Knox,1br_flat,2025-09-30,405,10,87
+Knox,Knox,2br_flat,2025-09-30,540,85,407
+Knox,Knox,2br_house,2025-09-30,545,44,146
+Knox,Knox,3br_flat,2025-09-30,620,71,339
+Knox,Knox,3br_house,2025-09-30,600,230,964
+Knox,Knox,4br_house,2025-09-30,700,131,539
+Knox,Knox,all,2025-09-30,600,571,2482
+Manningham,Manningham,1br_flat,2025-09-30,493,30,162
+Manningham,Manningham,2br_flat,2025-09-30,600,133,635
+Manningham,Manningham,2br_house,2025-09-30,550,14,56
+Manningham,Manningham,3br_flat,2025-09-30,725,83,328
+Manningham,Manningham,3br_house,2025-09-30,680,105,453
+Manningham,Manningham,4br_house,2025-09-30,850,160,674
+Manningham,Manningham,all,2025-09-30,680,525,2308
+Maribyrnong,Maribyrnong,1br_flat,2025-09-30,440,213,935
+Maribyrnong,Maribyrnong,2br_flat,2025-09-30,533,402,1631
+Maribyrnong,Maribyrnong,2br_house,2025-09-30,580,91,444
+Maribyrnong,Maribyrnong,3br_flat,2025-09-30,680,87,294
+Maribyrnong,Maribyrnong,3br_house,2025-09-30,650,200,794
+Maribyrnong,Maribyrnong,4br_house,2025-09-30,780,49,183
+Maribyrnong,Maribyrnong,all,2025-09-30,550,1042,4281
+Maroondah,Maroondah,1br_flat,2025-09-30,410,18,84
+Maroondah,Maroondah,2br_flat,2025-09-30,520,129,661
+Maroondah,Maroondah,2br_house,2025-09-30,550,29,140
+Maroondah,Maroondah,3br_flat,2025-09-30,620,66,277
+Maroondah,Maroondah,3br_house,2025-09-30,630,133,594
+Maroondah,Maroondah,4br_house,2025-09-30,737,66,281
+Maroondah,Maroondah,all,2025-09-30,590,441,2037
+Melbourne,Melbourne,1br_flat,2025-09-30,570,2935,11825
+Melbourne,Melbourne,2br_flat,2025-09-30,730,3209,13540
+Melbourne,Melbourne,2br_house,2025-09-30,678,88,338
+Melbourne,Melbourne,3br_flat,2025-09-30,1000,411,1611
+Melbourne,Melbourne,3br_house,2025-09-30,900,76,287
+Melbourne,Melbourne,4br_house,2025-09-30,1175,26,88
+Melbourne,Melbourne,all,2025-09-30,670,6745,27689
+Melton,Melton,1br_flat,2025-09-30,360,13,40
+Melton,Melton,2br_flat,2025-09-30,425,44,186
+Melton,Melton,2br_house,2025-09-30,400,37,142
+Melton,Melton,3br_flat,2025-09-30,450,55,252
+Melton,Melton,3br_house,2025-09-30,450,801,3109
+Melton,Melton,4br_house,2025-09-30,510,1273,4880
+Melton,Melton,all,2025-09-30,480,2223,8609
+Monash,Monash,1br_flat,2025-09-30,495,148,622
+Monash,Monash,2br_flat,2025-09-30,600,421,1640
+Monash,Monash,2br_house,2025-09-30,589,30,153
+Monash,Monash,3br_flat,2025-09-30,700,209,833
+Monash,Monash,3br_house,2025-09-30,650,240,1139
+Monash,Monash,4br_house,2025-09-30,800,234,900
+Monash,Monash,all,2025-09-30,650,1282,5287
+Moonee Valley,Moonee Valley,1br_flat,2025-09-30,450,201,884
+Moonee Valley,Moonee Valley,2br_flat,2025-09-30,525,353,1476
+Moonee Valley,Moonee Valley,2br_house,2025-09-30,610,62,269
+Moonee Valley,Moonee Valley,3br_flat,2025-09-30,650,71,293
+Moonee Valley,Moonee Valley,3br_house,2025-09-30,700,153,596
+Moonee Valley,Moonee Valley,4br_house,2025-09-30,900,47,260
+Moonee Valley,Moonee Valley,all,2025-09-30,550,887,3778
+Moreland,Merri-bek,1br_flat,2025-09-30,450,394,1596
+Moreland,Merri-bek,2br_flat,2025-09-30,540,728,2640
+Moreland,Merri-bek,2br_house,2025-09-30,600,157,667
+Moreland,Merri-bek,3br_flat,2025-09-30,650,141,562
+Moreland,Merri-bek,3br_house,2025-09-30,695,251,1107
+Moreland,Merri-bek,4br_house,2025-09-30,850,61,336
+Moreland,Merri-bek,all,2025-09-30,550,1732,6908
+Mornington Penin'a,Mornington Penin'a,1br_flat,2025-09-30,395,14,72
+Mornington Penin'a,Mornington Penin'a,2br_flat,2025-09-30,515,103,424
+Mornington Penin'a,Mornington Penin'a,2br_house,2025-09-30,495,50,207
+Mornington Penin'a,Mornington Penin'a,3br_flat,2025-09-30,630,91,309
+Mornington Penin'a,Mornington Penin'a,3br_house,2025-09-30,595,315,1203
+Mornington Penin'a,Mornington Penin'a,4br_house,2025-09-30,780,179,686
+Mornington Penin'a,Mornington Penin'a,all,2025-09-30,600,752,2901
+Nillumbik,Nillumbik,1br_flat,2025-09-30,345,10,36
+Nillumbik,Nillumbik,2br_flat,2025-09-30,515,10,54
+Nillumbik,Nillumbik,2br_house,2025-09-30,513,8,29
+Nillumbik,Nillumbik,3br_flat,2025-09-30,580,11,43
+Nillumbik,Nillumbik,3br_house,2025-09-30,580,68,281
+Nillumbik,Nillumbik,4br_house,2025-09-30,600,87,369
+Nillumbik,Nillumbik,all,2025-09-30,580,194,812
+Port Phillip,Port Phillip,1br_flat,2025-09-30,485,654,2554
+Port Phillip,Port Phillip,2br_flat,2025-09-30,650,742,2904
+Port Phillip,Port Phillip,2br_house,2025-09-30,750,80,336
+Port Phillip,Port Phillip,3br_flat,2025-09-30,900,119,461
+Port Phillip,Port Phillip,3br_house,2025-09-30,1040,122,432
+Port Phillip,Port Phillip,4br_house,2025-09-30,1325,32,147
+Port Phillip,Port Phillip,all,2025-09-30,625,1749,6834
+Stonnington,Stonnington,1br_flat,2025-09-30,500,756,2821
+Stonnington,Stonnington,2br_flat,2025-09-30,675,751,3009
+Stonnington,Stonnington,2br_house,2025-09-30,763,100,384
+Stonnington,Stonnington,3br_flat,2025-09-30,980,113,494
+Stonnington,Stonnington,3br_house,2025-09-30,1010,115,506
+Stonnington,Stonnington,4br_house,2025-09-30,1465,46,187
+Stonnington,Stonnington,all,2025-09-30,620,1881,7401
+Whitehorse,Whitehorse,1br_flat,2025-09-30,450,176,701
+Whitehorse,Whitehorse,2br_flat,2025-09-30,600,464,2022
+Whitehorse,Whitehorse,2br_house,2025-09-30,580,47,212
+Whitehorse,Whitehorse,3br_flat,2025-09-30,700,146,588
+Whitehorse,Whitehorse,3br_house,2025-09-30,650,244,1080
+Whitehorse,Whitehorse,4br_house,2025-09-30,815,167,642
+Whitehorse,Whitehorse,all,2025-09-30,620,1244,5245
+Whittlesea,Whittlesea,1br_flat,2025-09-30,375,16,56
+Whittlesea,Whittlesea,2br_flat,2025-09-30,460,117,441
+Whittlesea,Whittlesea,2br_house,2025-09-30,480,55,209
+Whittlesea,Whittlesea,3br_flat,2025-09-30,510,59,238
+Whittlesea,Whittlesea,3br_house,2025-09-30,520,506,1967
+Whittlesea,Whittlesea,4br_house,2025-09-30,560,544,2039
+Whittlesea,Whittlesea,all,2025-09-30,530,1297,4950
+Wyndham,Wyndham,1br_flat,2025-09-30,420,13,95
+Wyndham,Wyndham,2br_flat,2025-09-30,410,138,585
+Wyndham,Wyndham,2br_house,2025-09-30,420,62,262
+Wyndham,Wyndham,3br_flat,2025-09-30,460,75,336
+Wyndham,Wyndham,3br_house,2025-09-30,460,968,3675
+Wyndham,Wyndham,4br_house,2025-09-30,530,1584,6284
+Wyndham,Wyndham,all,2025-09-30,500,2840,11237
+Yarra,Yarra,1br_flat,2025-09-30,525,522,2072
+Yarra,Yarra,2br_flat,2025-09-30,700,487,2188
+Yarra,Yarra,2br_house,2025-09-30,750,120,562
+Yarra,Yarra,3br_flat,2025-09-30,1050,68,290
+Yarra,Yarra,3br_house,2025-09-30,995,111,455
+Yarra,Yarra,4br_house,2025-09-30,1200,28,123
+Yarra,Yarra,all,2025-09-30,650,1336,5690
+Yarra Ranges,Yarra Ranges,1br_flat,2025-09-30,370,21,66
+Yarra Ranges,Yarra Ranges,2br_flat,2025-09-30,530,48,184
+Yarra Ranges,Yarra Ranges,2br_house,2025-09-30,550,40,170
+Yarra Ranges,Yarra Ranges,3br_flat,2025-09-30,630,28,135
+Yarra Ranges,Yarra Ranges,3br_house,2025-09-30,605,146,654
+Yarra Ranges,Yarra Ranges,4br_house,2025-09-30,720,67,259
+Yarra Ranges,Yarra Ranges,all,2025-09-30,600,350,1468

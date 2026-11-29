@@ -18,7 +18,8 @@ def committed_files() -> list[str]:
 def test_no_raw_or_database_files_are_committed():
     files = committed_files()
     assert not [f for f in files if f.startswith("data/raw/") or f.endswith((".duckdb", ".gz", ".parquet"))]
-    assert [f for f in files if f.startswith("data/")] == ["data/SNAPSHOT.json"]
+    # the only other file under data/ is Part 4's extract of Homes Victoria's official rents (CC BY 4.0)
+    assert [f for f in files if f.startswith("data/")] == ["data/SNAPSHOT.json", "data/reference/long_term_rents_sep2025.csv"]
 
 
 def test_result_tables_are_aggregates():
