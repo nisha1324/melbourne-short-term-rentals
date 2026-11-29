@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/nisha1324/melbourne-short-term-rentals/actions/workflows/ci.yml/badge.svg)](https://github.com/nisha1324/melbourne-short-term-rentals/actions/workflows/ci.yml)
 
-**Status: work in progress (Parts 1-3 of 5 done).**
+**Status: work in progress (Parts 1-4 of 5 done).**
 
 Melbourne's Airbnb snapshot lists over 25,000 places to stay, and a common question in housing debates is how
 many of them are homes that would otherwise be rented to people who live here. Property managers and
@@ -29,6 +29,12 @@ off the long-term market. It is SQL (DuckDB) and Python on real public data, wit
   names a host.
 - **Citation:** Inside Airbnb. (2026). *Melbourne Airbnb listings data, September 2026* [Data set].
   https://insideairbnb.com/get-the-data/
+- **Long-term rents (Part 4):** Homes Victoria's *Rental Report*, quarterly median rents by local government area,
+  September quarter 2025 (Department of Families, Fairness and Housing; CC BY 4.0; from bonds lodged for new leases).
+  `scripts/download_rents.py` tries the official link and then its Internet Archive capture (the official site drops
+  scripted connections from some networks), checks the pinned SHA-256 and writes a 217-row extract for metropolitan
+  Melbourne's 31 councils to [`data/reference/long_term_rents_sep2025.csv`](data/reference/long_term_rents_sep2025.csv),
+  which is committed. It is the latest council table that could be fetched, a year older than the Airbnb snapshot.
 
 ## Roadmap
 
@@ -37,8 +43,8 @@ off the long-term market. It is SQL (DuckDB) and Python on real public data, wit
 | 1 | **Source, snapshot and data profile**: which listings count as the active market, 20 data-quality checks, room types, prices, councils, minimum stays and a first look at hosts | done: [`results/PROFILE.md`](results/PROFILE.md) |
 | 2 | **Pricing**: what a night costs by size and council, size for size; how stay length, weekends and Grand Final weekend move the price; a council × size price guide; and how homes priced well above or below similar ones fare | done: [`results/PRICING.md`](results/PRICING.md) |
 | 3 | **Host concentration**: how much of the market multi-listing operators run, council by council, how they compare with one-listing hosts, and what a typical operator's portfolio looks like (no host named) | done: [`results/HOSTS.md`](results/HOSTS.md) |
-| 4 | **Homes off the long-term market**: entire homes that are open most of the year and booked often enough to look like full-time short-stay rentals, by council, with their estimated earnings set against long-term rents | next |
-| 5 | **Summary**: findings, ranked recommendations and limits | planned |
+| 4 | **Homes off the long-term market**: entire homes booked often enough, all year round, to look like full-time short-stay rentals, by council and host size, with their estimated earnings set against long-term rents | done: [`results/OFF_MARKET.md`](results/OFF_MARKET.md) |
+| 5 | **Summary**: findings, ranked recommendations and limits | next |
 
 ## Part 1 findings
 
@@ -112,6 +118,34 @@ listings, not who owns the homes). Its size is its number of active listings acr
 
 ![Share of each council's listings by host size](results/charts/10_council_host_mix.png)
 
+## Part 4 findings: homes off the long-term market
+
+Full report: [`results/OFF_MARKET.md`](results/OFF_MARKET.md). The data has no bookings, so the definition comes
+first. An active entire home **looks full-time** if it takes short stays (minimum stay under 28 nights), was booked
+an estimated 90 nights or more in the last 12 months (Inside Airbnb's own occupancy model, recomputed here and
+matching its figure for every home), had reviews in 9 or more of the 12 months, and still takes bookings. Its
+estimated earnings are set against a year's rent for the same type of home in the same council (Homes Victoria,
+September 2025 quarter).
+
+- **About 4,000 homes look full-time:** 4,091 active entire homes (31.9% of them, 26.2% of all active listings),
+  3,756 of them flats or houses. The count moves with the assumptions: 3,324 to 4,324 if 30-70% of stays leave a
+  review (50% is used), and 2,099 homes were booked an estimated 180 nights or more.
+- **The City of Melbourne has the most; Yarra Ranges has the most for the size of its rental market.** The City of
+  Melbourne has 1,945, and the inner three councils 2,610. Against the new leases signed in a year, Yarra Ranges has
+  16.3 full-time-looking homes per 100, more than twice the City of Melbourne's 7.0.
+- **It is not an operator habit.** In every host-size group, 30.4% to 33.1% of entire homes look full-time, and
+  hosts with a single listing run 37.0% of them. A rule aimed only at operators (10+ listings) would miss 66.2%.
+- **Most full-time-looking homes gross more than a lease would.** 82.8% of the 3,629 compared gross more than a
+  year's long-term rent: a median 1.53x ($51,800 against $33,800), rising to 2.06x for 4-bedroom houses. These are
+  gross figures, before the platform fees, cleaning, furnishing and management that short stays carry.
+- **Most short-stay homes do not.** At their quoted prices, short-stay flats and houses need a median 110 nights a
+  year to match a year's rent. The median one was booked an estimated 72, and 65.4% fell short.
+- **Pricing above peers costs bookings, not earnings** (Part 2's open question). Homes priced 50% or more above
+  their peers were booked a median 42 nights against 78 for homes within 10%, but earned +10.0% against their peer
+  group's median (homes within 10%: +2.8%), on these estimates.
+
+![Estimated short-stay earnings against a year's long-term rent](results/charts/13_earnings_vs_rent.png)
+
 ## How to run
 
 Python 3.12.
@@ -123,15 +157,18 @@ python scripts/download_data.py           # once: ~66 MB into data/raw/, checked
 python scripts/profile_report.py          # builds data/str_melbourne.duckdb, writes results/ (Part 1)
 python scripts/pricing_report.py          # Part 2, from the same database
 python scripts/hosts_report.py            # Part 3, from the same database
+python scripts/offmarket_report.py        # Part 4, from the same database and data/reference/
 pytest -q
 ```
 
-`python scripts/download_data.py --check` checks the files without touching the network.
+`python scripts/download_data.py --check` checks the files without touching the network. The long-term rents
+extract is committed; `python scripts/download_rents.py` fetches the Homes Victoria workbook (~0.7 MB) and rewrites it.
 
 **Tests.** The build and every query are tested on hand-made snapshots whose expected results are worked out
 by hand (six listings for Part 1 in `tests/conftest.py`, twelve for Part 2 in `tests/test_pricing.py`, 79 from
-eleven hosts for Part 3 in `tests/test_hosts.py`), so CI runs without downloading the data. With the real data
-present, `tests/test_regenerate.py` also checks that all three reports, their CSVs and charts regenerate byte for
+eleven hosts for Part 3 in `tests/test_hosts.py`, twelve for Part 4 in `tests/test_offmarket.py`; the rents parser
+runs on a small workbook laid out like the real one), so CI runs without downloading the data. With the real data
+present, `tests/test_regenerate.py` also checks that all four reports, their CSVs and charts regenerate byte for
 byte, and
 `tests/test_readme.py` checks the figures in this README against the committed results.
 
@@ -139,13 +176,17 @@ byte, and
 
 ```
 str_market/   source.py (URLs, pinned hashes), build.py (raw files -> DuckDB), profile.py (Part 1 queries),
-              pricing.py (Part 2 thresholds and queries), hosts.py (Part 3 queries)
+              pricing.py (Part 2 thresholds and queries), hosts.py (Part 3 queries),
+              rents.py (Homes Victoria rents), offmarket.py (Part 4 thresholds, queries, sensitivity)
 sql/          one file per query; active_listings.sql defines the active market used everywhere,
-              priced_homes.sql the peer comparison used in Part 2, host_listings.sql the host sizes in Part 3
-scripts/      download_data.py, profile_report.py, pricing_report.py, hosts_report.py
-results/      PROFILE.md, PRICING.md, HOSTS.md, aggregated CSVs, charts/
+              priced_homes.sql the peer comparison used in Part 2, host_listings.sql the host sizes in Part 3,
+              str_homes.sql the nights, earnings and full-time test used in Part 4
+scripts/      download_data.py, download_rents.py, profile_report.py, pricing_report.py, hosts_report.py,
+              offmarket_report.py
+results/      PROFILE.md, PRICING.md, HOSTS.md, OFF_MARKET.md, aggregated CSVs, charts/
 tests/        fixture snapshot and tests
-data/         SNAPSHOT.json (committed); raw/ and the DuckDB file are gitignored
+data/         SNAPSHOT.json and reference/long_term_rents_sep2025.csv (committed); raw/ and the DuckDB file
+              are gitignored
 ```
 
 ## Limits (so far)
@@ -157,6 +198,8 @@ data/         SNAPSHOT.json (committed); raw/ and the DuckDB file are gitignored
   and the calendar carries no prices. So each listing has one price, and differences by date are differences
   between listings.
 - Peers share a council and a bedroom count, not a street, view or fit-out.
+- Nights booked are estimated from reviews with an assumed review rate and stay length, and earnings are gross.
+  Long-term rents are council medians for new leases from September 2025, a year before the snapshot.
 - A host is an Airbnb account, not a company or an owner: one business may use several accounts, and a manager's
   account mixes homes from many owners.
 - Inside Airbnb is an advocacy project as well as a data source. Everything here is recomputed from its raw files

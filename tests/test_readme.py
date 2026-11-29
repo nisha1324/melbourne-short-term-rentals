@@ -203,3 +203,64 @@ def test_part3_wording_claims_hold():
     # "nearly a third": the operators' share rounds to 31%, just under a third
     share = csv("concentration_summary").set_index("market_no").loc[1, "operator_share_pct"]
     assert 28 <= share < 100 / 3
+
+
+def part4_statements() -> list[str]:
+    funnel = csv("offmarket_funnel").set_index("step")
+    sens = csv("offmarket_sensitivity")
+    council = csv("offmarket_by_council").set_index("lga")
+    host = csv("offmarket_by_host_size").set_index("band")
+    earn = csv("earnings_vs_rent").set_index("rent_type")
+    be = csv("breakeven_summary").set_index("group_no")
+    peers = csv("revenue_vs_peers").set_index("band")
+    active = csv("market_size").set_index("row_no").loc[5, "listings"]
+    one = sens[sens["varied"] != "review_rate x min_booked"]
+    sv = lambda k, v: int(one[(one["varied"] == k) & (one[k] == v)]["full_time"].iloc[0])  # noqa: E731
+    ft = funnel.loc[5, "homes"]
+    a = earn.loc["all"]
+    mel, yr = council.loc["Melbourne"], council.loc["Yarra Ranges"]
+    inner3 = council.loc[["Melbourne", "Port Phillip", "Yarra"], "full_time"].sum()
+    ops = host.loc[[4, 5], "share_of_full_time_pct"].sum()
+    return [
+        f"**About {round(ft, -3):,} homes look full-time:** {ft:,} active entire homes "
+        f"({funnel.loc[5, 'pct_of_active_entire_homes']}% of them, {pct(ft, active)} of all active listings)",
+        f"{funnel.loc[6, 'homes']:,} of them flats or houses",
+        f"{sv('review_rate', 0.7):,} to {sv('review_rate', 0.3):,} if 30-70% of stays leave a review",
+        f"{sv('min_booked', 180):,} homes were booked an estimated 180 nights or more",
+        f"The City of Melbourne has {int(mel['full_time']):,}, and the inner three councils {int(inner3):,}",
+        f"Yarra Ranges has {yr['per_100_leases']} full-time-looking homes per 100, more than twice the City of "
+        f"Melbourne's {mel['per_100_leases']}",
+        f"In every host-size group, {host['full_time_pct'].min()}% to {host['full_time_pct'].max()}% of entire homes "
+        f"look full-time, and hosts with a single listing run {host.loc[1, 'share_of_full_time_pct']}% of them",
+        f"A rule aimed only at operators (10+ listings) would miss {100 - ops:.1f}%",
+        f"{a['clear_rent_pct']}% of the {a['homes']:,} compared gross more than a year's long-term rent: a median "
+        f"{a['ratio_median']:.2f}x (${a['est_revenue_median']:,} against ${a['annual_rent_median']:,}), rising to "
+        f"{earn.loc['4br_house', 'ratio_median']:.2f}x for 4-bedroom houses",
+        f"need a median {be.loc[3, 'breakeven_nights_median']} nights a year to match a year's rent. The median one "
+        f"was booked an estimated {be.loc[3, 'est_nights_median']}, and {100 - be.loc[3, 'past_breakeven_pct']:.1f}% "
+        f"fell short",
+        f"booked a median {peers.loc[5, 'est_nights_median']} nights against {peers.loc[3, 'est_nights_median']} for "
+        f"homes within 10%, but earned +{peers.loc[5, 'revenue_vs_peers_pct']}% against their peer group's median "
+        f"(homes within 10%: +{peers.loc[3, 'revenue_vs_peers_pct']}%)",
+        f"writes a {len(pd.read_csv(source.RENTS_CSV))}-row extract for metropolitan Melbourne's "
+        f"{pd.read_csv(source.RENTS_CSV)['lga'].nunique()} councils",
+    ]
+
+
+@pytest.mark.parametrize("statement", part4_statements())
+def test_readme_part4_figure_matches_results(statement):
+    assert statement in text()
+
+
+def test_part4_wording_claims_hold():
+    council = csv("offmarket_by_council").set_index("lga")
+    earn = csv("earnings_vs_rent").set_index("rent_type")
+    check = csv("offmarket_check").set_index("check_no")
+    # "matching its figure for every home": no estimate differs from Inside Airbnb's
+    assert check.loc[2, "found"] == 0 and check.loc[3, "found"] == 0
+    # "the City of Melbourne has the most"; "Yarra Ranges has the most for the size of its rental market",
+    # "more than twice" the City of Melbourne's
+    assert council["full_time"].idxmax() == "Melbourne" and council["per_100_leases"].idxmax() == "Yarra Ranges"
+    assert council.loc["Yarra Ranges", "per_100_leases"] > 2 * council.loc["Melbourne", "per_100_leases"]
+    # "rising to 2.06x for 4-bedroom houses": the highest of the six home types
+    assert earn.drop("all")["ratio_median"].idxmax() == "4br_house"
