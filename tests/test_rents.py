@@ -69,4 +69,13 @@ def test_committed_extract():
     assert tuple(r.loc[("Melbourne", "2br_flat"), ["median_weekly_rent", "new_leases_quarter"]]) == (730, 3209)
     assert tuple(r.loc[("Yarra Ranges", "3br_house"), ["median_weekly_rent", "new_leases_quarter"]]) == (605, 146)
     assert r.loc[("Moreland", "all"), "rental_report_name"] == "Merri-bek"
+    assert ("Mornington Peninsula", "all") in r.index                       # the source truncates the name
     assert pd.isna(r.loc[("Cardinia", "1br_flat"), "median_weekly_rent"])    # suppressed in the source
+
+
+@pytest.mark.skipif(not source.raw_path(source.RENTS_FILE["name"]).exists(),
+                    reason="needs the workbook (python scripts/download_rents.py)")
+def test_committed_extract_is_what_the_workbook_gives():
+    fresh = rents.extract(source.raw_path(source.RENTS_FILE["name"]))
+    pd.testing.assert_frame_equal(fresh, pd.read_csv(source.RENTS_CSV, dtype={c: "Int64" for c in (
+        "median_weekly_rent", "new_leases_quarter", "new_leases_12m")}), check_dtype=False)
