@@ -2,7 +2,8 @@
 
 [![CI](https://github.com/nisha1324/melbourne-short-term-rentals/actions/workflows/ci.yml/badge.svg)](https://github.com/nisha1324/melbourne-short-term-rentals/actions/workflows/ci.yml)
 
-**Status: work in progress (Parts 1-4 of 5 done).**
+**Status: complete.** Four parts (data profile; pricing; host concentration; homes off the long-term market) and a
+summary, each part with its own report and charts, all tested by GitHub Actions on every push.
 
 Melbourne's Airbnb snapshot lists over 25,000 places to stay, and a common question in housing debates is how
 many of them are homes that would otherwise be rented to people who live here. Property managers and
@@ -12,6 +13,54 @@ This project reads the public listing data as a **council housing team, a proper
 how big the market really is, what listings charge, who runs them, and how many look like full-time rentals taken
 off the long-term market. It is SQL (DuckDB) and Python on real public data, with no machine learning. It links to
 [`vic-rental-market-analysis`](https://github.com/nisha1324/vic-rental-market-analysis), which covers long-term rents.
+
+## Summary
+
+Inside Airbnb's Melbourne snapshot of September 2026, read against Homes Victoria's long-term rents. The thread
+through the project: **the headline numbers overstate the market, but what is left is mostly entire homes, nearly
+a third of which look let all year round, by hosts of every size.** So the useful unit is the home and how it is
+used, not the listing count or the host. Five findings; every figure below comes from the part named beside it.
+
+- **The real market is about 15,600 listings, not 25,715.** Only **15,595** listings had a review in the 12 months
+  to the scrape; the headline count overstates the market by about two-thirds. Of the active ones, 82.3% are
+  entire homes, and the City of Melbourne alone has 36.6%. *(Part 1)*
+- **Council price tables need to compare homes of the same size.** Casey and Wyndham are the 2nd and 3rd dearest of
+  30 councils by their own medians, because their homes are bigger; size for size they rank 24th and 26th.
+  *(Part 2)*
+- **No single host dominates, but operators run nearly a third, and how much depends on the council.** The 192 hosts
+  with 10 or more active listings run 30.8% of listings: 46.5% of the City of Melbourne's but 11.3% of Yarra
+  Ranges'. *(Part 3)*
+- **About 4,000 entire homes look full-time, and most are not run by operators.** 4,091 active entire homes
+  (26.2% of all active listings) take short stays, were booked an estimated 90 nights or more and had reviews in 9
+  or more of the 12 months. The City of Melbourne has 1,945; Yarra Ranges has 16.3 per 100 new leases a year, more
+  than twice the City of Melbourne's 7.0. Hosts with a single listing run 37.0% of them, and a rule aimed only at
+  operators would miss 66.2%. *(Part 4)*
+- **A full-time short-stay home usually grosses more than a lease; a typical short-stay home does not.** 82.8% of the
+  full-time-looking homes compared gross more than a year's long-term rent (a median 1.53x, before costs). But
+  short-stay flats and houses need a median 110 nights a year to match a year's rent; the median one was booked an
+  estimated 72, and 65.4% fell short. *(Part 4)*
+
+![Full-time-looking homes per 100 new leases, by council](results/charts/12_full_time_by_council.png)
+
+### What a council housing team, a property manager or an investor should take from it
+
+Ranked by how directly the figures support them. Nights booked are estimated from reviews and earnings are gross,
+so the money rows are a screen to run first, not a forecast.
+
+| # | Recommendation | For | Evidence |
+| ---: | --- | --- | --- |
+| 1 | **Size the issue on active listings and on homes that look full-time, not on the headline count, and quote a range.** | Council housing teams, policy analysts | Part 1: 15,595 active of 25,715 listed. Part 4: 4,091 look full-time; 3,324 to 4,324 if 30-70% of stays leave a review |
+| 2 | **Write rules around how a home is used (nights booked, all year round), not how many listings its host has.** | Council housing teams | Part 4: 30.4% to 33.1% of entire homes look full-time in every host-size group; an operator-only rule would miss 66.2% |
+| 3 | **Read your own council's row, by count and against its rental market.** Who a rule would land on differs too: operators run nearly half of the City of Melbourne's listings but few of Yarra Ranges'. | Council housing teams | Part 4: City of Melbourne 1,945 homes, Yarra Ranges 16.3 per 100 new leases. Part 3: operators run 46.5% of the City of Melbourne's listings and 11.3% of Yarra Ranges' |
+| 4 | **Compare suburbs size for size before buying or setting a price.** | Investors, property managers | Part 2: Casey and Wyndham 2nd and 3rd dearest as quoted, 24th and 26th size for size; price guide for 128 council × size groups |
+| 5 | **Check the break-even nights for the home type and council before choosing short stays over a lease, then take off the costs.** | Investors | Part 4: a median 110 nights to match a year's rent, 72 booked, 65.4% fell short; full-time-looking homes gross a median 1.53x before costs |
+| 6 | **Look for clients among single-listing hosts of entire homes, and do not promise them higher prices.** | Property managers | Part 3: 4,743 entire homes run by a host with no other active listing, 2,852 of them in five councils; every host-size group prices within 5% of its peers, and ratings fall with size |
+| 7 | **Before cutting prices to fill nights, test whether it raises earnings.** | Property managers, hosts | Part 4: homes priced 50% or more above their peers were booked a median 42 nights against 78 but earned +10.0% against their peer group's median (estimates) |
+
+What this analysis cannot do is in [Limits](#limits). The three that matter most: it is **one snapshot**, so it
+shows no trend and cannot show whether any rule worked; **nights and earnings are estimated** from reviews with an
+assumed review rate, are gross of costs, and are set against council rents a year older than the snapshot; and a
+home that **looks full-time** is not proof it would go back to a long-term tenant if short stays were limited.
 
 ## The data
 
@@ -44,7 +93,7 @@ off the long-term market. It is SQL (DuckDB) and Python on real public data, wit
 | 2 | **Pricing**: what a night costs by size and council, size for size; how stay length, weekends and Grand Final weekend move the price; a council × size price guide; and how homes priced well above or below similar ones fare | done: [`results/PRICING.md`](results/PRICING.md) |
 | 3 | **Host concentration**: how much of the market multi-listing operators run, council by council, how they compare with one-listing hosts, and what a typical operator's portfolio looks like (no host named) | done: [`results/HOSTS.md`](results/HOSTS.md) |
 | 4 | **Homes off the long-term market**: entire homes booked often enough, all year round, to look like full-time short-stay rentals, by council and host size, with their estimated earnings set against long-term rents | done: [`results/OFF_MARKET.md`](results/OFF_MARKET.md) |
-| 5 | **Summary**: findings, ranked recommendations and limits | next |
+| 5 | **Summary**: findings, ranked recommendations and limits | done: [Summary](#summary) |
 
 ## Part 1 findings
 
@@ -189,9 +238,11 @@ data/         SNAPSHOT.json and reference/long_term_rents_sep2025.csv (committed
               are gitignored
 ```
 
-## Limits (so far)
+## Limits
 
 - One snapshot, so no change over time. Inside Airbnb supplies older snapshots on request; none were requested.
+- "Looks full-time" describes how a home is let, not what would happen without short stays: some of these homes
+  might be sold, left empty or used by their owners rather than let to a tenant.
 - "Active" is inferred from reviews, which miss stays where the guest left no review; the calendar cannot
   separate booked nights from nights the host blocked.
 - Prices are quotes for each listing's next available stay (usually its minimum stay), not typical nightly rates,

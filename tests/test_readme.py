@@ -264,3 +264,129 @@ def test_part4_wording_claims_hold():
     assert council.loc["Yarra Ranges", "per_100_leases"] > 2 * council.loc["Melbourne", "per_100_leases"]
     # "rising to 2.06x for 4-bedroom houses": the highest of the six home types
     assert earn.drop("all")["ratio_median"].idxmax() == "4br_house"
+
+
+def section(start: str, end: str) -> str:
+    """README text from the heading `start` up to the heading `end`, whitespace collapsed."""
+    i = README.index(start)
+    return re.sub(r"\s+", " ", README[i:README.index(end, i)])
+
+
+SUMMARY = section("## Summary", "## The data")
+BODY = re.sub(r"\s+", " ", README[README.index("## The data"):])
+
+
+def part5_statements() -> list[str]:
+    ms = csv("market_size").set_index("row_no")
+    room = csv("by_room_type").set_index("room_type")
+    lga = csv("by_lga").set_index("lga")
+    price = csv("price_by_council").set_index("lga")
+    summ = csv("concentration_summary").set_index("market_no").loc[1]
+    hosts = csv("council_hosts").set_index("lga")
+    prof = csv("host_size_profile").set_index("band")
+    funnel = csv("offmarket_funnel").set_index("step")
+    sens = csv("offmarket_sensitivity")
+    council = csv("offmarket_by_council").set_index("lga")
+    host = csv("offmarket_by_host_size").set_index("band")
+    a = csv("earnings_vs_rent").set_index("rent_type").loc["all"]
+    be = csv("breakeven_summary").set_index("group_no").loc[3]
+    peers = csv("revenue_vs_peers").set_index("band")
+    guide = csv("peer_price_guide")
+    act, listed = ms.loc[5, "listings"], ms.loc[1, "listings"]
+    ft = funnel.loc[5, "homes"]
+    rr = sens[sens["varied"] == "review_rate"].set_index("review_rate")["full_time"]
+    ca, wy = price.loc["Casey"], price.loc["Wyndham"]
+    mel, yr = council.loc["Melbourne"], council.loc["Yarra Ranges"]
+    pool = hosts.sort_values("single_host_entire_homes", ascending=False).head(5)
+    ops_miss = 100 - host.loc[[4, 5], "share_of_full_time_pct"].sum()
+    return [
+        # summary
+        f"**The real market is about {round(act, -2):,} listings, not {listed:,}.**",
+        f"Only **{act:,}** listings had a review in the 12 months",
+        f"{room.loc['Entire home/apt', 'share_pct']}% are entire homes, and the City of Melbourne alone has "
+        f"{lga.loc['Melbourne', 'share_of_market_pct']}%",
+        f"Casey and Wyndham are the {ordinal(ca['raw_rank'])} and {ordinal(wy['raw_rank'])} dearest of {len(price)} "
+        f"councils by their own medians",
+        f"size for size they rank {ordinal(ca['same_size_rank'])} and {ordinal(wy['same_size_rank'])}",
+        f"The {summ['operators']} hosts with 10 or more active listings run {summ['operator_share_pct']}% of listings: "
+        f"{hosts.loc['Melbourne', 'operator_pct']}% of the City of Melbourne's but "
+        f"{hosts.loc['Yarra Ranges', 'operator_pct']}% of Yarra Ranges'",
+        f"**About {round(ft, -3):,} entire homes look full-time, and most are not run by operators.** {ft:,} active "
+        f"entire homes ({pct(ft, act)} of all active listings)",
+        f"The City of Melbourne has {int(mel['full_time']):,}; Yarra Ranges has {yr['per_100_leases']} per 100 new "
+        f"leases a year, more than twice the City of Melbourne's {mel['per_100_leases']}",
+        f"Hosts with a single listing run {host.loc[1, 'share_of_full_time_pct']}% of them, and a rule aimed only at "
+        f"operators would miss {ops_miss:.1f}%",
+        f"{a['clear_rent_pct']}% of the full-time-looking homes compared gross more than a year's long-term rent "
+        f"(a median {a['ratio_median']:.2f}x, before costs)",
+        f"need a median {be['breakeven_nights_median']} nights a year to match a year's rent; the median one was booked "
+        f"an estimated {be['est_nights_median']}, and {100 - be['past_breakeven_pct']:.1f}% fell short",
+        # recommendations table
+        f"Part 1: {act:,} active of {listed:,} listed",
+        f"Part 4: {ft:,} look full-time; {rr.loc[0.7]:,} to {rr.loc[0.3]:,} if 30-70% of stays leave a review",
+        f"Part 4: {host['full_time_pct'].min()}% to {host['full_time_pct'].max()}% of entire homes look full-time in "
+        f"every host-size group; an operator-only rule would miss {ops_miss:.1f}%",
+        f"Part 4: City of Melbourne {int(mel['full_time']):,} homes, Yarra Ranges {yr['per_100_leases']} per 100 new "
+        f"leases. Part 3: operators run {hosts.loc['Melbourne', 'operator_pct']}% of the City of Melbourne's listings "
+        f"and {hosts.loc['Yarra Ranges', 'operator_pct']}% of Yarra Ranges'",
+        f"Part 2: Casey and Wyndham {ordinal(ca['raw_rank'])} and {ordinal(wy['raw_rank'])} dearest as quoted, "
+        f"{ordinal(ca['same_size_rank'])} and {ordinal(wy['same_size_rank'])} size for size; price guide for "
+        f"{len(guide)} council × size groups",
+        f"Part 4: a median {be['breakeven_nights_median']} nights to match a year's rent, {be['est_nights_median']} "
+        f"booked, {100 - be['past_breakeven_pct']:.1f}% fell short; full-time-looking homes gross a median "
+        f"{a['ratio_median']:.2f}x before costs",
+        f"Part 3: {hosts['single_host_entire_homes'].sum():,} entire homes run by a host with no other active listing, "
+        f"{pool['single_host_entire_homes'].sum():,} of them in five councils; every host-size group prices within "
+        f"{math.ceil(prof['vs_peers_pct'].abs().max())}% of its peers, and ratings fall with size",
+        f"Part 4: homes priced 50% or more above their peers were booked a median {peers.loc[5, 'est_nights_median']} "
+        f"nights against {peers.loc[3, 'est_nights_median']} but earned +{peers.loc[5, 'revenue_vs_peers_pct']}% "
+        f"against their peer group's median",
+    ]
+
+
+@pytest.mark.parametrize("statement", part5_statements())
+def test_readme_summary_figure_matches_results(statement):
+    assert statement in SUMMARY
+
+
+def test_summary_numbers_all_appear_in_the_part_findings():
+    # the summary adds no figure of its own: every number in it is also in the body (Parts 1-4, data, limits);
+    # the one rounded figure, "about 15,600", is checked against the active count instead
+    num = r"(?<![\w.])\d+(?:,\d{3})*(?:\.\d+)?"
+    body_numbers = set(re.findall(num, BODY))
+    active = csv("market_size").set_index("row_no").loc[5, "listings"]
+    rounded = {f"{round(active, -2):,}"}
+    summary = re.sub(r"\| \d+ \| \*\*", "| **", SUMMARY)            # the table's rank column is not a figure
+    missing = sorted(set(re.findall(num, summary)) - body_numbers - rounded)
+    assert missing == []
+
+
+def test_recommendation_table_is_ranked_and_cites_a_part():
+    rows = re.findall(r"^\| (\d+) \| (.+) \| (.+) \| (.+) \|$", README[README.index("### What a council"):
+                                                                     README.index("## The data")], re.M)
+    assert [int(r[0]) for r in rows] == list(range(1, 8))
+    for _, rec, audience, evidence in rows:
+        assert rec.startswith("**") and audience.strip()
+        assert re.search(r"Part [1-4]:", evidence), evidence
+
+
+def test_status_roadmap_and_limits_say_complete():
+    assert "**Status: complete.**" in README and "work in progress" not in README.lower()
+    assert "| 5 | **Summary**: findings, ranked recommendations and limits | done: [Summary](#summary) |" in README
+    assert "## Limits\n" in README and "Limits (so far)" not in README
+    assert "](results/charts/12_full_time_by_council.png)" in SUMMARY
+
+
+def test_part5_wording_claims_hold():
+    hosts = csv("council_hosts").set_index("lga")
+    host = csv("offmarket_by_host_size").set_index("band")
+    # "most are not run by operators": hosts with fewer than 10 listings run more than half the full-time homes
+    assert host.loc[[1, 2, 3], "share_of_full_time_pct"].sum() > 50
+    # "nearly half of the City of Melbourne's listings but few of Yarra Ranges'"
+    assert 40 <= hosts.loc["Melbourne", "operator_pct"] < 50 and hosts.loc["Yarra Ranges", "operator_pct"] < 15
+    # "hosts of every size": every host-size group has at least 30% of its entire homes looking full-time
+    assert host["full_time_pct"].min() >= 30
+    # "mostly entire homes, nearly a third of which look let all year round"
+    share = csv("offmarket_funnel").set_index("step").loc[5, "pct_of_active_entire_homes"]
+    assert csv("by_room_type").set_index("room_type").loc["Entire home/apt", "share_pct"] > 50
+    assert 28 <= share < 100 / 3
